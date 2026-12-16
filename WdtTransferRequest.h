@@ -132,7 +132,7 @@ class WdtUri {
   const std::string WDT_URL_PREFIX{"wdt://"};
 
   /// Hostname/ip address in the uri
-  std::string hostName_{""};
+  std::string hostName_;
 
   /// Port of the uri
   int32_t port_{-1};

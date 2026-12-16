@@ -159,15 +159,15 @@ class WdtOptions {
   /**
    * Regex for the files to be included in discovery
    */
-  std::string include_regex{""};
+  std::string include_regex;
   /**
    * Regex for the files to be excluded from the discovery
    */
-  std::string exclude_regex{""};
+  std::string exclude_regex;
   /**
    * Regex for the directories that shouldn't be explored
    */
-  std::string prune_dir_regex{""};
+  std::string prune_dir_regex;
 
   /**
    * Maximum number of times sender thread reconnects without making any
