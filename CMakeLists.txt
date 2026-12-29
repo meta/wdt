@@ -119,6 +119,14 @@ add_library(wdt ${WDT_FLAGS_RELATED_SRC})
 
 set_property(TARGET wdt PROPERTY VERSION ${PROJECT_VERSION})
 set_property(TARGET wdt_min PROPERTY VERSION ${PROJECT_VERSION})
+# The Mach-O current version holds at most 65535.255.255, so the date-based
+# patch version doesn't fit (the linker truncates or rejects it). Record
+# major.minor.0 there instead; file names keep the full version.
+# MACHO_CURRENT_VERSION takes effect with CMake 3.17 or newer.
+if (APPLE)
+  set_property(TARGET wdt wdt_min PROPERTY MACHO_CURRENT_VERSION
+    "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.0")
+endif()
 target_link_libraries(wdt wdt_min)
 
 
